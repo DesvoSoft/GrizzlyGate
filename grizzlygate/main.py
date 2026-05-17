@@ -12,7 +12,7 @@ def main() -> None:
     determina la interfaz (GUI Thread-Safe o CLI Headless) a lanzar.
     """
     parser = argparse.ArgumentParser(
-        description="micro-host-engine: Orquestador ZBB Multiplataforma Independiente"
+        description="GrizzlyGate: Orquestador ZBB Multiplataforma Independiente"
     )
     parser.add_argument("--port", type=int, required=True, help="Puerto local dinámico a exponer")
     parser.add_argument("--protocol", type=str, default="tcp", choices=["tcp", "udp"], help="Protocolo de red")

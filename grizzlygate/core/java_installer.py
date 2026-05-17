@@ -89,7 +89,7 @@ class JavaInstaller:
         
         try:
             # Petición a la API de Adoptium
-            req = urllib.request.Request(api_url, headers={'User-Agent': 'micro-host-engine'})
+            req = urllib.request.Request(api_url, headers={'User-Agent': 'GrizzlyGate'})
             with urllib.request.urlopen(req) as response:
                 data = json.loads(response.read().decode('utf-8'))
                 
@@ -108,7 +108,7 @@ class JavaInstaller:
             
             # Descarga en chunks (Stream) para evitar desbordar RAM
             print(f"[JavaInstaller] Descargando JDK desde {download_url}...")
-            req_download = urllib.request.Request(download_url, headers={'User-Agent': 'micro-host-engine'})
+            req_download = urllib.request.Request(download_url, headers={'User-Agent': 'GrizzlyGate'})
             with urllib.request.urlopen(req_download) as response, open(download_path, 'wb') as out_file:
                 shutil.copyfileobj(response, out_file)
                 

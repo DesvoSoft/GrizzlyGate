@@ -22,7 +22,7 @@ class EngineGUI:
     def __init__(self, engine: Engine):
         self.engine: Engine = engine
         self.root = ctk.CTk()
-        self.root.title("Micro Host Engine ZBB")
+        self.root.title("GrizzlyGate Engine")
         self.root.geometry("450x380")
         self.root.resizable(False, False)
         
@@ -47,7 +47,7 @@ class EngineGUI:
         self.main_frame.pack(pady=20, padx=20, fill="both", expand=True)
         
         # Título
-        self.lbl_title = ctk.CTkLabel(self.main_frame, text="ZBB Micro Host", font=ctk.CTkFont(size=20, weight="bold"))
+        self.lbl_title = ctk.CTkLabel(self.main_frame, text="GrizzlyGate", font=ctk.CTkFont(size=20, weight="bold"))
         self.lbl_title.pack(pady=(20, 5))
         
         # Indicadores de Estado
@@ -168,7 +168,7 @@ class EngineGUI:
     def _on_closing(self) -> None:
         """Teardown reactivo sincronizado con la cruz superior."""
         if self._is_running:
-            if messagebox.askokcancel("Cerrar Micro-Host", "¿Deseas apagar el motor y detener la aplicación?"):
+            if messagebox.askokcancel("Cerrar GrizzlyGate", "¿Deseas apagar el motor y detener la aplicación?"):
                 self.engine.stop()
                 self.root.destroy()
         else:

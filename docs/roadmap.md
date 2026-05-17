@@ -1,4 +1,4 @@
-# Roadmap y Fases de Desarrollo: micro-host-engine
+# Roadmap y Fases de Desarrollo: GrizzlyGate
 
 ## ✅ Fase 1: Cimientos Arquitectónicos (Completada)
 - [x] Configuración centralizada de rutas dinámicas por puerto (`config.py`).

@@ -1,7 +1,7 @@
-# Contexto del Proyecto: micro-host-engine
+# Contexto del Proyecto: GrizzlyGate
 
 ## Visión General
-`micro-host-engine` es un framework de Python agnóstico, independiente y multiplataforma. Actúa como un orquestador que automatiza la preparación del entorno para aplicaciones locales (como juegos multijugador, servidores web, scripts, etc.), asegurando un entorno Java (JDK 21 LTS) aislado y levantando túneles inversos mediante `playit.gg` para la exposición en red dinámica de la aplicación.
+`GrizzlyGate` es un framework de Python agnóstico, independiente y multiplataforma. Actúa como un orquestador que automatiza la preparación del entorno para aplicaciones locales (como juegos multijugador, servidores web, scripts, etc.), asegurando un entorno Java (JDK 21 LTS) aislado y levantando túneles inversos mediante `playit.gg` para la exposición en red dinámica de la aplicación.
 
 ## Arquitectura ZBB (ZeroBlockBridge) Aplicada
 El diseño estructural del motor prioriza los siguientes pilares:

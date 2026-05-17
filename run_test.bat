@@ -1,5 +1,5 @@
 @echo off
-title ZBB Micro Host Engine - Test Launcher
+title GrizzlyGate - Test Launcher
 echo ===================================================
 echo   [ZBB] Preparando entorno de pruebas aislado...
 echo ===================================================
@@ -26,9 +26,9 @@ pip install customtkinter --quiet
 :: 5. Ejecutar el orquestador
 echo.
 echo ===================================================
-echo   [ZBB] Iniciando Micro Host Engine...
+echo   [ZBB] Iniciando GrizzlyGate Engine...
 echo ===================================================
-python micro-host-engine/main.py --port 5000 --protocol tcp --cmd "python -m http.server 5000" --gui
+python grizzlygate/main.py --port 5000 --protocol tcp --cmd "python -m http.server 5000" --gui
 
 :: Mantener la consola abierta en caso de error
 pause

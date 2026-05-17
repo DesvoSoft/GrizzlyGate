@@ -11,7 +11,7 @@ from core.event_bus import TUNNEL_STARTING, TUNNEL_CONNECTED, TUNNEL_CLAIM_REQUI
 
 class HeadlessCLI:
     """
-    Interfaz animada de terminal para micro-host-engine (--headless).
+    Interfaz animada de terminal para GrizzlyGate (--headless).
     Decoplada totalmente del Core mediante suscripción de eventos pasiva.
     """
     
@@ -63,7 +63,7 @@ class HeadlessCLI:
         # Panel Estático ASCII
         sys.stdout.write("\r" + " " * 80 + "\r")  # Limpiar la línea animada
         print("=" * 50)
-        print(" 🟢 MICRO-HOST-ENGINE ACTIVO")
+        print(" 🟢 GRIZZLYGATE ACTIVO")
         print("=" * 50)
         print(f" [ESTADO]:         Conectado y Desplegado")
         print(f" [IP PÚBLICA]:     {public_address}")

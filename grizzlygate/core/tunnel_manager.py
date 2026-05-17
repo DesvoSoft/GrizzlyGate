@@ -52,7 +52,7 @@ class TunnelManager:
         print("[TunnelManager] Descargando agente playit.gg...")
         url = get_playit_download_url()
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'micro-host-engine'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'GrizzlyGate'})
             with urllib.request.urlopen(req) as response, open(self.binary_path, 'wb') as out_file:
                 shutil.copyfileobj(response, out_file)
                 

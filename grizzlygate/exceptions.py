@@ -1,5 +1,5 @@
 class EngineError(Exception):
-    """Clase base para excepciones del micro-host-engine."""
+    """Clase base para excepciones de GrizzlyGate."""
     pass
 
 class InstanceAlreadyRunningError(EngineError):
