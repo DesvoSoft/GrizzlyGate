@@ -16,19 +16,7 @@ class AppLauncher:
         self.session_file: Path = config.get_session_path(local_port)
         self.process: Optional[subprocess.Popen] = None
 
-    def write_session(self, public_ip: str, public_port: int) -> None:
-        """Escribe un archivo JSON atómico con el estado actual para IPC pasiva."""
-        data = {
-            "local_port": self.local_port,
-            "public_ip": public_ip,
-            "public_port": public_port,
-            "status": "connected"
-        }
-        try:
-            with open(self.session_file, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=4)
-        except IOError as e:
-            print(f"[AppLauncher] Error al escribir la sesión JSON: {e}")
+
 
     def launch(self, command: List[str], public_ip: str, public_port: int, cwd: Optional[str] = None) -> None:
         """
@@ -44,8 +32,7 @@ class AppLauncher:
             print("[AppLauncher] La aplicación ya está en ejecución.")
             return
 
-        # Registrar la sesión para consumo de aplicaciones externas (IPC Pasiva)
-        self.write_session(public_ip, public_port)
+
 
         # Inyección de variables de entorno (IPC Activa)
         env = os.environ.copy()
@@ -81,5 +68,4 @@ class AppLauncher:
             finally:
                 self.process = None
 
-        if self.session_file.exists():
-            self.session_file.unlink(missing_ok=True)
+

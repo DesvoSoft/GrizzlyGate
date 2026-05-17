@@ -34,6 +34,10 @@ class TunnelManager:
         self._stop_event = threading.Event()
         self._monitor_thread: Optional[threading.Thread] = None
         
+        # Caché de estado para evitar I/O thrashing en heartbeats
+        self._last_claim_link: Optional[str] = None
+        self._last_public_address: Optional[str] = None
+        
         # Regex estrictas para parsear salida de Playit.gg
         self.claim_regex = re.compile(r"(https://playit\.gg/claim/[a-zA-Z0-9]+)")
         # Busca direcciones IPv4 con puerto o dominios provistos por playit.gg
@@ -138,24 +142,30 @@ class TunnelManager:
         claim_match = self.claim_regex.search(clean_line)
         if claim_match:
             claim_link = claim_match.group(1)
-            self.update_session(claim_link=claim_link)
-            bus.emit(TUNNEL_CLAIM_REQUIRED, claim_link=claim_link)
+            if claim_link != self._last_claim_link:
+                self._last_claim_link = claim_link
+                self.update_session(claim_link=claim_link)
+                bus.emit(TUNNEL_CLAIM_REQUIRED, claim_link=claim_link)
             return
 
         # 2. Búsqueda de IP pública asignada
         ip_match = self.ip_port_regex.search(clean_line)
         if ip_match:
             address = ip_match.group(1)
-            self.update_session(public_address=address)
-            bus.emit(TUNNEL_CONNECTED, public_address=address)
+            if address != self._last_public_address:
+                self._last_public_address = address
+                self.update_session(public_address=address)
+                bus.emit(TUNNEL_CONNECTED, public_address=address)
             return
             
         # 3. Fallback de dominio
         domain_match = self.domain_regex.search(clean_line)
         if domain_match and "playit.gg" in domain_match.group(1):
             address = domain_match.group(1)
-            self.update_session(public_address=address)
-            bus.emit(TUNNEL_CONNECTED, public_address=address)
+            if address != self._last_public_address:
+                self._last_public_address = address
+                self.update_session(public_address=address)
+                bus.emit(TUNNEL_CONNECTED, public_address=address)
 
     def stop(self) -> None:
         """Efectúa una detención limpia con Anti-Zombie Enforcement."""
@@ -176,3 +186,8 @@ class TunnelManager:
         
         if self.session_path.exists():
             self.session_path.unlink(missing_ok=True)
+            
+        # Limpiar archivo temporal atómico si la escritura fue interrumpida
+        tmp_path = self.session_path.with_suffix('.tmp')
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)

@@ -126,5 +126,8 @@ class Engine:
         if self.lock:
             self.lock.release()
             
+        # 5. Desuscribir Eventos para prevenir Fugas de Memoria en reinicios
+        bus.unsubscribe(TUNNEL_CONNECTED, self._on_tunnel_connected)
+            
         bus.emit(ENGINE_STOPPED)
         print("[Engine] Apagado completo, limpio y seguro. (Zero Zombies)")
